@@ -1,0 +1,21 @@
+// reel.mjs <frames dir> <k> <n> [every] : films every clip of export/skeleton_hero.glb in three.js (headless Chromium), sharing the clips between n processes. reel.py joins the frames.
+import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
+let pw; try{pw=createRequire(import.meta.url)('playwright')}catch{pw=createRequire('/opt/x.js')('playwright')}
+const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'), [dir,k,n,every='1']=process.argv.slice(2), SZ=720; fs.mkdirSync(dir,{recursive:true});
+const html=`<body style="margin:0"><script type="importmap">{"imports":{"three":"/game/vendor/three.module.js","three/addons/":"/game/vendor/addons/"}}</script><script type="module">
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(${SZ},${SZ}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.append(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color(0x23282d); s.fog=new THREE.Fog(0x23282d,5.5,11);
+// a small lit room for reflections
+const e=new THREE.Scene(); e.background=new THREE.Color(0x20262e); const card=(c,i,p,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(...p);m.lookAt(0,0,0);e.add(m)}; card(0xfff0dc,9,[-4,4,4],4,3); card(0x9fc0ff,5,[5,2,1],2,5); card(0xbfd6ff,8,[2,4,-5],5,2); card(0x5a5f66,1,[0,-3,0],14,14); s.environment=new THREE.PMREMGenerator(r).fromScene(e,.03).texture; s.environmentIntensity=.75;
+const key=new THREE.DirectionalLight(0xffe9cf,3.6); key.position.set(-2.4,4.2,3.2); key.castShadow=true; key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-2.4,right:2.4,top:2.6,bottom:-2.2,near:.5,far:12}); key.shadow.normalBias=.01; key.shadow.radius=4; s.add(key); const rim=new THREE.DirectionalLight(0xa9c8ff,3); rim.position.set(2.2,2.6,-3.4); s.add(rim);
+const fl=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:0x30363c,roughness:.95})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; s.add(fl);
+const cam=new THREE.PerspectiveCamera(22,1,.1,50); cam.position.set(0,1.35,6.6); cam.lookAt(0,.95,0);
+const g=await new GLTFLoader().loadAsync('/art/skeleton/export/skeleton_hero.glb'); s.add(g.scene); g.scene.rotation.y=.56; g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;for(const t of ['map','normalMap'])if(o.material[t])o.material[t].anisotropy=8}});
+const m=new THREE.AnimationMixer(g.scene); let act; window.clip=n=>{m.stopAllAction();const a=g.animations.find(a=>a.name===n);act=m.clipAction(a);act.setLoop(THREE.LoopOnce);act.clampWhenFinished=true;act.play()}; window.at=t=>{act.reset();act.play();m.setTime(t);r.render(s,cam);return r.domElement.toDataURL('image/jpeg',.95)}; window.READY=1;</script>`;
+const srv=http.createServer((q,a)=>{if(q.url==='/'){a.setHeader('content-type','text/html');return a.end(html)} fs.readFile(path.join(R,q.url),(e,b)=>{if(e){a.statusCode=404;return a.end()} a.setHeader('content-type',q.url.endsWith('.js')?'text/javascript':'application/octet-stream');a.end(b)})}).listen(8800+ +k);
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}), p=await b.newPage({viewport:{width:SZ,height:SZ}}); p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://localhost:${8800+ +k}/`); await p.waitForFunction('window.READY',null,{timeout:90000});
+const M=JSON.parse(fs.readFileSync(R+'/art/skeleton/export/skeleton_hero.json')).clips; let j=0;
+for(const c of M){ const N=Math.round(c.seconds*30)+(c.loop?0:1); let on=false; for(let f=0;f<N;f+=+every){ if(j++%n!=k) continue; if(!on){await p.evaluate(n=>clip(n),c.name);on=true} const u=await p.evaluate(t=>at(t),Math.min(f/30,c.seconds-1e-4)); fs.writeFileSync(`${dir}/${c.name}.${String(f).padStart(4,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64')); } }
+await b.close(); srv.close();

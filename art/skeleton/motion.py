@@ -70,6 +70,10 @@ def sim_cloth(D,P,loop,wind,floor=True,settle=True):
                 e=q[b,1:]-q[a,1:]; l=np.linalg.norm(e,axis=1,keepdims=True)+1e-9; f=np.clip(l,w[1:,None]*.82,w[1:,None]*1.12); c=e*(1-f/l)*.5; q[a,1:]+=c; q[b,1:]-=c
             for A,B_,rad in caps:
                 a=A[i]+(A[j]-A[i])*u; b=B_[i]+(B_[j]-B_[i])*u; ab=b-a; h=np.clip(((q[:,1:]-a)@ab)/(ab@ab),0,1)[...,None]; e=q[:,1:]-(a+h*ab); l=np.linalg.norm(e,axis=2,keepdims=True)+1e-9; m=(l<rad); q[:,1:]=np.where(m,q[:,1:]+e/l*(rad-l),q[:,1:])
+            for k,name in enumerate(ks):      # the loincloth hangs outside the pelvis, never through it
+                if name[0]!='r': continue
+                sg=-1. if name[3]=='f' else 1.; Y=D[i,pv][:,1]+(D[j,pv][:,1]-D[i,pv][:,1])*u; o=P[i,pv]+(P[j,pv]-P[i,pv])*u
+                for m,lim in((1,.128),(2,.075)): g=sg*((q[k,m]-o)@Y+HEAD[pv][1]); q[k,m]+=sg*Y*max(0.,lim-g)
             if floor: q[...,2]=np.maximum(q[...,2],.012)
             q[:,0]=T[:,0]
         v=(q-x)/dt; v=np.clip(v,-9,9); 
@@ -112,6 +116,30 @@ def lay_flat(D,P,ks):
         if dp.max()<.002: break
         for q,b in enumerate(B):
             m=M[q]>.2; l=dp[:,m].max(1); l=np.maximum(l,np.convolve(np.r_[l[0],l,l[-1]],[.25,.5,.25],'valid')); P[:,b,2]+=l
+# ---------------------------------------------------------------- elbows
+def elbows(D,P):
+    """The solver may throw an elbow to the other side of the arm when shoulder, hand and hint line up. Follow its swing about the
+    shoulder-wrist line through the clip and carry it round smoothly instead; hands and weapon do not move."""
+    n=len(D); ch=IX['chest']; ws=np.arctan2
+    for sd,m in(('l',1.),('r',-1.)):
+        u,l,h=IX['uparm_'+sd],IX['loarm_'+sd],IX['hand_'+sd]; ax=np.array([D[i,ch].T@((P[i,h]-P[i,u])/np.linalg.norm(P[i,h]-P[i,u])) for i in range(n)]); el=np.array([D[i,ch].T@(P[i,l]-P[i,u]) for i in range(n)])
+        r=np.cross(ax[0],[0,0,1.]); r/=np.linalg.norm(r); th=np.zeros(n); ref=np.zeros((n,3)); amp=np.zeros(n)
+        for i in range(n):
+            if i: r=between(ax[i-1],ax[i])@r; r=r-ax[i]*(r@ax[i]); r/=np.linalg.norm(r)
+            ref[i]=r; e=el[i]-ax[i]*(el[i]@ax[i]); amp[i]=np.linalg.norm(e); th[i]=ws(e@np.cross(ax[i],r),e@r)
+        sh=lambda i,t:P[i,u]@D[i,ch]-P[i,ch]@D[i,ch]+ax[i]*(el[i]@ax[i])+amp[i]*(ref[i]*np.cos(t)+np.cross(ax[i],ref[i])*np.sin(t))      # elbow in chest space
+        d=(np.diff(th)+np.pi)%(2*np.pi)-np.pi; F=sorted(np.flatnonzero(np.abs(d)>1.5),key=lambda i:-abs(d[i]))[:7]; best=None
+        for bits in range(1<<len(F)):      # each flip can be carried round either way: least winding overall, and not through the ribs
+            e=d.copy()
+            for q,i in enumerate(F):
+                if bits>>q&1: e[i]-=np.sign(d[i])*2*np.pi
+            t=th[0]+np.r_[0,np.cumsum(e)]; c=np.ptp(t)+.4*np.abs(e).sum()+sum(4*max(0.,.24-min(np.hypot(*sh(i+1,t[i]+e[i]*k)[:2]) for k in(.35,.5,.65))) for i in F)
+            if best is None or c<best[0]: best=(c,t)
+        th=best[1]
+        dv=np.abs(np.diff(th)); q=np.r_[dv[0],np.maximum(dv[1:],dv[:-1]),dv[-1]]; q=np.maximum(q,np.maximum(np.r_[0,q[:-1]],np.r_[q[1:],0])); w=np.exp(-(q/.22)**2)+.004; w[[0,-1]]=1e4
+        D1=np.diff(np.eye(n),axis=0); D2=np.diff(np.eye(n),2,axis=0); t2=np.linalg.solve(np.diag(w)+.25*D1.T@D1+1.2*D2.T@D2,w*th)
+        for i in range(n):
+            R=axang(D[i,ch]@ax[i],t2[i]-th[i]); D[i,u]=R@D[i,u]; D[i,l]=R@D[i,l]; P[i,l]=P[i,u]+R@(P[i,l]-P[i,u])
 # ---------------------------------------------------------------- floor contact for falls
 _S=None
 def lowest(D,P,sword=False):
@@ -120,7 +148,9 @@ def lowest(D,P,sword=False):
         W=os.environ['SK_WORK']; z=np.load(W+'/body.npz'); i=np.random.default_rng(0).permutation(len(z['v']))[:9000]; _S=(z['v'][i],z['wi'][i],z['ww'][i])
     v,wi,ww=_S; q=np.einsum('vk,vkij,vkj->vi',ww,D[wi],v[:,None]-HEAD[wi])+np.einsum('vk,vkj->vj',ww,P[wi]); return q[:,2].min()
 def bake(keys,stance,dur,loop=False,speed=0.,amt=1.,cloth=True,wind=None):
-    n=max(int(round(dur*FPS)),2)+1; tr=track([(t,d) for t,d in keys],{**XB,**stance},n,dur,loop); R=[solve({k:v[i] for k,v in tr.items()},i/FPS) for i in range(n)]; D=np.array([r[0] for r in R]); P=np.array([r[1] for r in R]); rattle(D,P,loop,amt)
+    n=max(int(round(dur*FPS)),2)+1; tr=track([(t,d) for t,d in keys],{**XB,**stance},n,dur,loop); R=[solve({k:v[i] for k,v in tr.items()},i/FPS) for i in range(n)]; D=np.array([r[0] for r in R]); P=np.array([r[1] for r in R])
+    if not loop: elbows(D,P)
+    rattle(D,P,loop,amt)
     gz=tr['gz'][:,0]
     if gz.max()>0:
         z=np.array([lowest(D[i],P[i]) for i in range(n)]); off=np.where(z<0,-z,-z*np.clip(gz,0,1)); off=np.convolve(np.r_[off[0],off,off[-1]],[.2,.6,.2],'valid'); off=np.maximum(off,np.where(gz>0,-z,off)); P[...,2]+=off[:,None]

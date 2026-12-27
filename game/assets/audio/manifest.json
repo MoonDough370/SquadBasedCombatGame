@@ -1,0 +1,199 @@
+{
+ "area": "audio",
+ "index": "sfx.json",
+ "totalBytes": 8950591,
+ "sampleRate": 44100,
+ "files": {
+  "sfx_1.mp3": {
+   "kind": "sprite",
+   "dur": 54.85,
+   "bytes": 425124
+  },
+  "sfx_2.mp3": {
+   "kind": "sprite",
+   "dur": 87.29,
+   "bytes": 716694
+  },
+  "sfx_3.mp3": {
+   "kind": "sprite",
+   "dur": 113.62,
+   "bytes": 874899
+  },
+  "amb_meadow.mp3": {
+   "kind": "loop",
+   "dur": 21.7,
+   "bytes": 152363
+  },
+  "amb_forest.mp3": {
+   "kind": "loop",
+   "dur": 22.7,
+   "bytes": 159311
+  },
+  "amb_snow.mp3": {
+   "kind": "loop",
+   "dur": 20.71,
+   "bytes": 124673
+  },
+  "amb_desert.mp3": {
+   "kind": "loop",
+   "dur": 20.71,
+   "bytes": 124673
+  },
+  "amb_blight.mp3": {
+   "kind": "loop",
+   "dur": 24.71,
+   "bytes": 148654
+  },
+  "amb_night.mp3": {
+   "kind": "loop",
+   "dur": 22.7,
+   "bytes": 136585
+  },
+  "rain_loop.mp3": {
+   "kind": "loop",
+   "dur": 14.7,
+   "bytes": 103357
+  },
+  "fire_loop.mp3": {
+   "kind": "loop",
+   "dur": 10.7,
+   "bytes": 75380
+  },
+  "hoof_gallop.mp3": {
+   "kind": "loop",
+   "dur": 2.82,
+   "bytes": 34525
+  },
+  "crowd_battle.mp3": {
+   "kind": "loop",
+   "dur": 12.69,
+   "bytes": 102025
+  },
+  "music_menu.mp3": {
+   "kind": "music",
+   "dur": 95.15,
+   "bytes": 1333072
+  },
+  "music_map.mp3": {
+   "kind": "music",
+   "dur": 92.04,
+   "bytes": 1289552
+  },
+  "music_battle_1.mp3": {
+   "kind": "music",
+   "dur": 95.78,
+   "bytes": 1341849
+  },
+  "music_battle_2.mp3": {
+   "kind": "music",
+   "dur": 100.35,
+   "bytes": 1405849
+  },
+  "music_victory.mp3": {
+   "kind": "music",
+   "dur": 14.0,
+   "bytes": 196797
+  },
+  "music_defeat.mp3": {
+   "kind": "music",
+   "dur": 14.6,
+   "bytes": 205209
+  }
+ },
+ "sounds": [
+  "amb_blight",
+  "amb_desert",
+  "amb_forest",
+  "amb_meadow",
+  "amb_night",
+  "amb_snow",
+  "arrow_ground",
+  "arrow_whiz",
+  "beast_death",
+  "beast_pain",
+  "beast_shout",
+  "boar_grunt",
+  "bow_draw",
+  "bow_release",
+  "crossbow",
+  "crowd_battle",
+  "crowd_charge_beast",
+  "crowd_charge_dwarf",
+  "crowd_charge_elf",
+  "crowd_charge_human",
+  "crowd_charge_ork",
+  "crowd_charge_undead",
+  "drum_order",
+  "dwarf_death",
+  "dwarf_pain",
+  "dwarf_shout",
+  "elf_death",
+  "elf_pain",
+  "elf_shout",
+  "fire_loop",
+  "footstep_dirt",
+  "footstep_grass",
+  "footstep_snow",
+  "gate_break",
+  "gate_hit",
+  "giant_step",
+  "ground_slam",
+  "handgun",
+  "hit_armor",
+  "hit_bone",
+  "hit_flesh",
+  "hoof",
+  "hoof_gallop",
+  "horn_beast",
+  "horn_dwarf",
+  "horn_elf",
+  "horn_human",
+  "horn_ork",
+  "horn_undead",
+  "horse_neigh",
+  "horse_snort",
+  "human_charge",
+  "human_death",
+  "human_pain",
+  "human_shout",
+  "magic_bolt",
+  "magic_cast",
+  "magic_heal",
+  "magic_impact",
+  "music_battle_1",
+  "music_battle_2",
+  "music_defeat",
+  "music_map",
+  "music_menu",
+  "music_victory",
+  "order_confirm",
+  "ork_charge",
+  "ork_death",
+  "ork_pain",
+  "ork_shout",
+  "rain_loop",
+  "rubble",
+  "shield_wood_arrow",
+  "stag_bellow",
+  "step_armor",
+  "swing_heavy",
+  "swing_light",
+  "sword_clash",
+  "sword_shield",
+  "thunder",
+  "trebuchet_throw",
+  "troll_roar",
+  "ui_back",
+  "ui_coin",
+  "ui_error",
+  "ui_levelup",
+  "ui_move",
+  "ui_open",
+  "ui_select",
+  "undead_death",
+  "undead_moan",
+  "undead_rattle",
+  "wolf_growl",
+  "wolf_howl"
+ ]
+}

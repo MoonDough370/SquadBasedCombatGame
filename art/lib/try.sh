@@ -1,0 +1,3 @@
+#!/bin/bash
+# build a unit script then render views: try.sh script out.jpg res views...
+P=/home/user/tools/py/bin/python; s=$1; shift; NUMBA_NUM_THREADS=${NT:-3} $P $s && $P /home/user/SquadBasedCombatGame/art/lib/quick.py "$@"

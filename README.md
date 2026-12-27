@@ -45,7 +45,7 @@ On a phone, a stick appears under your left thumb and buttons sit under your rig
 | Halftusk | ![Goblins](docs/renders/goblins.jpg) |
 | Sylvan Court | ![Sylvan Court](docs/renders/sylvan.jpg) |
 | Khazdur | ![Khazdur](docs/renders/khazdur.jpg) |
-| Hollow Crown | ![Hollow Crown](docs/renders/hollow.jpg) |
+| The Hollow | ![The Hollow](docs/renders/hollow.jpg) |
 | Horned Host | ![Horned Host](docs/renders/horned.jpg) |
 | Free companies | ![Free companies](docs/renders/company.jpg) |
 | Monsters | ![Monsters](docs/renders/monsters.jpg) |

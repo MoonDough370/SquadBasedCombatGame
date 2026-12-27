@@ -24,6 +24,10 @@ def fix(rig):
         V=[u for u in U if not st or u[1]['meta']['style']==st] or U; d=np.max([depth(M,m,c,J) for M,m in V],0); d=np.minimum(d,.17); md='wrap' if c['loop'] else 'nearest'; d=gaussian_filter1d(maximum_filter1d(d,5,mode=md),1.2,mode=md)*(1 if st else .8)
         if c['loop']: d[-1]=d[0]
         c['t'][:,TBL,:3]+=Ro.from_quat(c['q'][:,L]).as_matrix()@np.array([0,-1.,0])*d[:,None]; c['sf']=1; mx=max(mx,d.max())
+    if rig=='human':                                                          # the bolt lies in the groove of the crossbow
+        p=BONES.index('prop'); dl=np.array(json.load(open(W+'units/ash_xbow/meta.json'))['meta']['rest'])[p]-J[p]
+        for k,c in C.items():
+            if k.startswith('xbow:') and not c.get('xf'): c['t'][:,4,:3]+=Ro.from_quat(c['q'][:,p]).as_matrix()@dl; c['xf']=1
     pickle.dump(C,open(f,'wb')); print(rig,'largest shift %.3f'%mx)
 if __name__=='__main__':
     for r in sys.argv[1:]: fix(r)

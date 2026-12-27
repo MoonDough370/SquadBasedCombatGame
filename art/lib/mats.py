@@ -186,5 +186,5 @@ def brig(m,rm=None,px=.045,py=.042,r=.0042):
 def wraps(m,pitch=.045,depth=.005,slant=.25):
     """bandage / strap windings round a limb"""
     def g(c):
-        r=dict(m(c)); y=c.mv/pitch+slant*np.sin(2*np.pi*c.U)+.12*fbm(off(c),8,2)+c.U; f=y-np.floor(y); r['h']=r['h']*.5+depth*(1-f)*ss(f,0,.12); r['grime']=np.clip(r.get('grime',0)+.8*np.exp(-f/.09),0,1); r['col']=r['col']*(1+.08*np.sin(np.floor(y)*5.1))[:,None]; return r
+        r=dict(m(c)); y=(c.mv if c.mv is not None else c.W*c.Lv)/pitch+slant*np.sin(2*np.pi*c.U)+.12*fbm(off(c),8,2)+c.U; f=y-np.floor(y); r['h']=r['h']*.5+depth*(1-f)*ss(f,0,.12); r['grime']=np.clip(r.get('grime',0)+.8*np.exp(-f/.09),0,1); r['col']=r['col']*(1+.08*np.sin(np.floor(y)*5.1))[:,None]; return r
     return g

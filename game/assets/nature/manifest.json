@@ -1,0 +1,1115 @@
+{
+ "units": "metres, Y up, origin at ground centre",
+ "ground": {
+  "tileMetres": 4,
+  "sets": {
+   "meadow": {
+    "c": "ground/meadow_c.jpg",
+    "n": "ground/meadow_n.jpg",
+    "h": "ground/meadow_h.jpg"
+   },
+   "drygrass": {
+    "c": "ground/drygrass_c.jpg",
+    "n": "ground/drygrass_n.jpg",
+    "h": "ground/drygrass_h.jpg"
+   },
+   "forest": {
+    "c": "ground/forest_c.jpg",
+    "n": "ground/forest_n.jpg",
+    "h": "ground/forest_h.jpg"
+   },
+   "mud": {
+    "c": "ground/mud_c.jpg",
+    "n": "ground/mud_n.jpg",
+    "h": "ground/mud_h.jpg"
+   },
+   "rock": {
+    "c": "ground/rock_c.jpg",
+    "n": "ground/rock_n.jpg",
+    "h": "ground/rock_h.jpg"
+   },
+   "snow": {
+    "c": "ground/snow_c.jpg",
+    "n": "ground/snow_n.jpg",
+    "h": "ground/snow_h.jpg"
+   },
+   "sand": {
+    "c": "ground/sand_c.jpg",
+    "n": "ground/sand_n.jpg",
+    "h": "ground/sand_h.jpg"
+   },
+   "ash": {
+    "c": "ground/ash_c.jpg",
+    "n": "ground/ash_n.jpg",
+    "h": "ground/ash_h.jpg"
+   },
+   "cobble": {
+    "c": "ground/cobble_c.jpg",
+    "n": "ground/cobble_n.jpg",
+    "h": "ground/cobble_h.jpg"
+   }
+  },
+  "maps": {
+   "c": "albedo sRGB 1024",
+   "n": "normal OpenGL +Y 1024 4:4:4 linear",
+   "h": "height 512 grey linear"
+  }
+ },
+ "cover": {
+  "atlas": "cover.webp",
+  "atlasNote": "same image is embedded in cover.glb",
+  "items": [
+   {
+    "name": "grass_a",
+    "file": "cover.glb",
+    "nodes": [
+     "grass_a"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.31,
+     -0.01,
+     -0.4
+    ],
+    "max": [
+     0.45,
+     0.38,
+     0.4
+    ],
+    "radius": 0.45,
+    "collision": null
+   },
+   {
+    "name": "grass_b",
+    "file": "cover.glb",
+    "nodes": [
+     "grass_b"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.34,
+     -0.01,
+     -0.43
+    ],
+    "max": [
+     0.49,
+     0.41,
+     0.44
+    ],
+    "radius": 0.49,
+    "collision": null
+   },
+   {
+    "name": "grass_tall",
+    "file": "cover.glb",
+    "nodes": [
+     "grass_tall"
+    ],
+    "trisPerLod": [
+     12
+    ],
+    "min": [
+     -0.31,
+     -0.02,
+     -0.3
+    ],
+    "max": [
+     0.33,
+     0.85,
+     0.39
+    ],
+    "radius": 0.39,
+    "collision": null
+   },
+   {
+    "name": "grass_dry",
+    "file": "cover.glb",
+    "nodes": [
+     "grass_dry"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.46,
+     -0.01,
+     -0.36
+    ],
+    "max": [
+     0.38,
+     0.43,
+     0.48
+    ],
+    "radius": 0.48,
+    "collision": null
+   },
+   {
+    "name": "flowers_a",
+    "file": "cover.glb",
+    "nodes": [
+     "flowers_a"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.26,
+     -0.01,
+     -0.37
+    ],
+    "max": [
+     0.24,
+     0.65,
+     0.35
+    ],
+    "radius": 0.37,
+    "collision": null
+   },
+   {
+    "name": "flowers_b",
+    "file": "cover.glb",
+    "nodes": [
+     "flowers_b"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.41,
+     -0.01,
+     -0.22
+    ],
+    "max": [
+     0.21,
+     0.67,
+     0.33
+    ],
+    "radius": 0.41,
+    "collision": null
+   },
+   {
+    "name": "fern",
+    "file": "cover.glb",
+    "nodes": [
+     "fern"
+    ],
+    "trisPerLod": [
+     12
+    ],
+    "min": [
+     -0.57,
+     -0.01,
+     -0.6
+    ],
+    "max": [
+     0.59,
+     0.65,
+     0.63
+    ],
+    "radius": 0.63,
+    "collision": null
+   },
+   {
+    "name": "reeds",
+    "file": "cover.glb",
+    "nodes": [
+     "reeds"
+    ],
+    "trisPerLod": [
+     12
+    ],
+    "min": [
+     -0.39,
+     -0.04,
+     -0.44
+    ],
+    "max": [
+     0.55,
+     1.67,
+     0.56
+    ],
+    "radius": 0.56,
+    "collision": null
+   },
+   {
+    "name": "heather",
+    "file": "cover.glb",
+    "nodes": [
+     "heather"
+    ],
+    "trisPerLod": [
+     6
+    ],
+    "min": [
+     -0.3,
+     -0.01,
+     -0.4
+    ],
+    "max": [
+     0.47,
+     0.39,
+     0.43
+    ],
+    "radius": 0.47,
+    "collision": null
+   }
+  ]
+ },
+ "trees": [
+  {
+   "name": "oak",
+   "file": "trees/oak.glb",
+   "nodes": [
+    "oak_LOD0",
+    "oak_LOD1",
+    "oak_LOD2"
+   ],
+   "trisPerLod": [
+    4960,
+    1200,
+    6
+   ],
+   "min": [
+    -7.91,
+    -0.61,
+    -7.74
+   ],
+   "max": [
+    7.78,
+    14.23,
+    7.27
+   ],
+   "radius": 7.91,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.65,
+    "height": 8
+   },
+   "materials": {
+    "LOD0": [
+     "oak_bark",
+     "oak_leaf"
+    ],
+    "LOD1": [
+     "oak_bark",
+     "oak_leaf"
+    ],
+    "LOD2": [
+     "oak_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  },
+  {
+   "name": "birch",
+   "file": "trees/birch.glb",
+   "nodes": [
+    "birch_LOD0",
+    "birch_LOD1",
+    "birch_LOD2"
+   ],
+   "trisPerLod": [
+    4776,
+    932,
+    6
+   ],
+   "min": [
+    -3.95,
+    -0.3,
+    -3.53
+   ],
+   "max": [
+    3.68,
+    15.6,
+    3.49
+   ],
+   "radius": 3.95,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.25,
+    "height": 9
+   },
+   "materials": {
+    "LOD0": [
+     "birch_bark",
+     "birch_leaf"
+    ],
+    "LOD1": [
+     "birch_bark",
+     "birch_leaf"
+    ],
+    "LOD2": [
+     "birch_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  },
+  {
+   "name": "pine",
+   "file": "trees/pine.glb",
+   "nodes": [
+    "pine_LOD0",
+    "pine_LOD1",
+    "pine_LOD2"
+   ],
+   "trisPerLod": [
+    4896,
+    1200,
+    6
+   ],
+   "min": [
+    -4.62,
+    -0.37,
+    -5.02
+   ],
+   "max": [
+    5.17,
+    17.25,
+    4.98
+   ],
+   "radius": 5.17,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.3,
+    "height": 12
+   },
+   "materials": {
+    "LOD0": [
+     "pine_bark",
+     "pine_leaf"
+    ],
+    "LOD1": [
+     "pine_bark",
+     "pine_leaf"
+    ],
+    "LOD2": [
+     "pine_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  },
+  {
+   "name": "dead",
+   "file": "trees/dead.glb",
+   "nodes": [
+    "dead_LOD0",
+    "dead_LOD1",
+    "dead_LOD2"
+   ],
+   "trisPerLod": [
+    4128,
+    1112,
+    6
+   ],
+   "min": [
+    -4.46,
+    -0.44,
+    -3.96
+   ],
+   "max": [
+    3.94,
+    10.17,
+    3.2
+   ],
+   "radius": 4.46,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.4,
+    "height": 6
+   },
+   "materials": {
+    "LOD0": [
+     "dead_bark",
+     "dead_leaf"
+    ],
+    "LOD1": [
+     "dead_bark",
+     "dead_leaf"
+    ],
+    "LOD2": [
+     "dead_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  },
+  {
+   "name": "twisted",
+   "file": "trees/twisted.glb",
+   "nodes": [
+    "twisted_LOD0",
+    "twisted_LOD1",
+    "twisted_LOD2"
+   ],
+   "trisPerLod": [
+    3878,
+    1050,
+    6
+   ],
+   "min": [
+    -4.15,
+    -0.51,
+    -4.23
+   ],
+   "max": [
+    6.35,
+    10.32,
+    3.76
+   ],
+   "radius": 6.35,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.55,
+    "height": 5
+   },
+   "materials": {
+    "LOD0": [
+     "twisted_bark",
+     "twisted_leaf"
+    ],
+    "LOD1": [
+     "twisted_bark",
+     "twisted_leaf"
+    ],
+    "LOD2": [
+     "twisted_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  },
+  {
+   "name": "elder",
+   "file": "trees/elder.glb",
+   "nodes": [
+    "elder_LOD0",
+    "elder_LOD1",
+    "elder_LOD2"
+   ],
+   "trisPerLod": [
+    4868,
+    1194,
+    6
+   ],
+   "min": [
+    -12.09,
+    -1.01,
+    -12.44
+   ],
+   "max": [
+    12.55,
+    27.66,
+    11.06
+   ],
+   "radius": 12.55,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 1.8,
+    "height": 14
+   },
+   "materials": {
+    "LOD0": [
+     "elder_bark",
+     "elder_leaf"
+    ],
+    "LOD1": [
+     "elder_bark",
+     "elder_leaf"
+    ],
+    "LOD2": [
+     "elder_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    80,
+    180
+   ]
+  },
+  {
+   "name": "acacia",
+   "file": "trees/acacia.glb",
+   "nodes": [
+    "acacia_LOD0",
+    "acacia_LOD1",
+    "acacia_LOD2"
+   ],
+   "trisPerLod": [
+    4888,
+    1200,
+    6
+   ],
+   "min": [
+    -6.65,
+    -0.39,
+    -6.25
+   ],
+   "max": [
+    6.59,
+    8.73,
+    6.36
+   ],
+   "radius": 6.65,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.35,
+    "height": 5
+   },
+   "materials": {
+    "LOD0": [
+     "acacia_bark",
+     "acacia_leaf"
+    ],
+    "LOD1": [
+     "acacia_bark",
+     "acacia_leaf"
+    ],
+    "LOD2": [
+     "acacia_impostor"
+    ]
+   },
+   "lodDistances": [
+    0,
+    45,
+    110
+   ]
+  }
+ ],
+ "rocks": [
+  {
+   "name": "boulder_a",
+   "file": "rocks.glb",
+   "nodes": [
+    "boulder_a_LOD0",
+    "boulder_a_LOD1"
+   ],
+   "trisPerLod": [
+    1165,
+    237
+   ],
+   "min": [
+    -1.25,
+    -0.28,
+    -1.35
+   ],
+   "max": [
+    1.0,
+    1.4,
+    1.16
+   ],
+   "radius": 1.35,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.95,
+    "height": 1.4
+   }
+  },
+  {
+   "name": "boulder_b",
+   "file": "rocks.glb",
+   "nodes": [
+    "boulder_b_LOD0",
+    "boulder_b_LOD1"
+   ],
+   "trisPerLod": [
+    1151,
+    242
+   ],
+   "min": [
+    -1.7,
+    -0.4,
+    -1.43
+   ],
+   "max": [
+    1.8,
+    2.1,
+    1.46
+   ],
+   "radius": 1.8,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 1.4,
+    "height": 1.9
+   }
+  },
+  {
+   "name": "boulder_c",
+   "file": "rocks.glb",
+   "nodes": [
+    "boulder_c_LOD0",
+    "boulder_c_LOD1"
+   ],
+   "trisPerLod": [
+    1162,
+    243
+   ],
+   "min": [
+    -0.94,
+    -0.36,
+    -0.91
+   ],
+   "max": [
+    0.98,
+    1.97,
+    0.76
+   ],
+   "radius": 0.98,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.75,
+    "height": 1.8
+   }
+  },
+  {
+   "name": "boulder_d",
+   "file": "rocks.glb",
+   "nodes": [
+    "boulder_d_LOD0",
+    "boulder_d_LOD1"
+   ],
+   "trisPerLod": [
+    1148,
+    237
+   ],
+   "min": [
+    -1.85,
+    -0.35,
+    -2.3
+   ],
+   "max": [
+    1.62,
+    2.06,
+    2.03
+   ],
+   "radius": 2.3,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 1.6,
+    "height": 1.8
+   }
+  },
+  {
+   "name": "slab_a",
+   "file": "rocks.glb",
+   "nodes": [
+    "slab_a_LOD0",
+    "slab_a_LOD1"
+   ],
+   "trisPerLod": [
+    1128,
+    238
+   ],
+   "min": [
+    -2.9,
+    -0.4,
+    -2.05
+   ],
+   "max": [
+    2.35,
+    1.52,
+    2.05
+   ],
+   "radius": 2.9,
+   "collision": {
+    "shape": "box",
+    "size": [
+     3.2,
+     0.7,
+     2.2
+    ]
+   }
+  },
+  {
+   "name": "slab_b",
+   "file": "rocks.glb",
+   "nodes": [
+    "slab_b_LOD0",
+    "slab_b_LOD1"
+   ],
+   "trisPerLod": [
+    1146,
+    243
+   ],
+   "min": [
+    -1.58,
+    -0.38,
+    -0.76
+   ],
+   "max": [
+    1.94,
+    2.82,
+    0.91
+   ],
+   "radius": 1.94,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.8,
+    "height": 2.8
+   }
+  },
+  {
+   "name": "cliff_a",
+   "file": "rocks.glb",
+   "nodes": [
+    "cliff_a_LOD0",
+    "cliff_a_LOD1"
+   ],
+   "trisPerLod": [
+    1116,
+    237
+   ],
+   "min": [
+    -7.94,
+    -0.7,
+    -4.41
+   ],
+   "max": [
+    7.16,
+    8.41,
+    4.71
+   ],
+   "radius": 7.94,
+   "collision": {
+    "shape": "box",
+    "size": [
+     11.5,
+     8,
+     4
+    ]
+   }
+  },
+  {
+   "name": "cliff_b",
+   "file": "rocks.glb",
+   "nodes": [
+    "cliff_b_LOD0",
+    "cliff_b_LOD1"
+   ],
+   "trisPerLod": [
+    1137,
+    245
+   ],
+   "min": [
+    -6.13,
+    -0.69,
+    -4.8
+   ],
+   "max": [
+    7.16,
+    11.99,
+    4.53
+   ],
+   "radius": 7.16,
+   "collision": {
+    "shape": "box",
+    "size": [
+     10,
+     11,
+     4
+    ]
+   }
+  }
+ ],
+ "bushes": [
+  {
+   "name": "bush_a",
+   "file": "bushes.glb",
+   "nodes": [
+    "bush_a_LOD0",
+    "bush_a_LOD1"
+   ],
+   "trisPerLod": [
+    978,
+    212
+   ],
+   "min": [
+    -1.67,
+    -0.1,
+    -1.78
+   ],
+   "max": [
+    1.75,
+    2.19,
+    1.7
+   ],
+   "radius": 1.78,
+   "collision": null
+  },
+  {
+   "name": "bush_b",
+   "file": "bushes.glb",
+   "nodes": [
+    "bush_b_LOD0",
+    "bush_b_LOD1"
+   ],
+   "trisPerLod": [
+    958,
+    208
+   ],
+   "min": [
+    -1.5,
+    -0.11,
+    -1.43
+   ],
+   "max": [
+    1.7,
+    1.47,
+    1.2
+   ],
+   "radius": 1.7,
+   "collision": null
+  },
+  {
+   "name": "bramble",
+   "file": "bushes.glb",
+   "nodes": [
+    "bramble_LOD0",
+    "bramble_LOD1"
+   ],
+   "trisPerLod": [
+    772,
+    146
+   ],
+   "min": [
+    -1.4,
+    -0.08,
+    -1.23
+   ],
+   "max": [
+    1.49,
+    1.43,
+    1.45
+   ],
+   "radius": 1.49,
+   "collision": null
+  },
+  {
+   "name": "log",
+   "file": "bushes.glb",
+   "nodes": [
+    "log_LOD0",
+    "log_LOD1"
+   ],
+   "trisPerLod": [
+    306,
+    96
+   ],
+   "min": [
+    -2.12,
+    -0.09,
+    -0.55
+   ],
+   "max": [
+    2.01,
+    0.97,
+    0.44
+   ],
+   "radius": 2.12,
+   "collision": {
+    "shape": "box",
+    "size": [
+     4.2,
+     0.65,
+     0.7
+    ]
+   }
+  },
+  {
+   "name": "stump",
+   "file": "bushes.glb",
+   "nodes": [
+    "stump_LOD0",
+    "stump_LOD1"
+   ],
+   "trisPerLod": [
+    176,
+    56
+   ],
+   "min": [
+    -0.6,
+    -0.27,
+    -0.64
+   ],
+   "max": [
+    0.63,
+    0.74,
+    0.54
+   ],
+   "radius": 0.64,
+   "collision": {
+    "shape": "cylinder",
+    "radius": 0.4,
+    "height": 0.6
+   }
+  },
+  {
+   "name": "mushrooms",
+   "file": "bushes.glb",
+   "nodes": [
+    "mushrooms_LOD0",
+    "mushrooms_LOD1"
+   ],
+   "trisPerLod": [
+    704,
+    276
+   ],
+   "min": [
+    -0.34,
+    -0.03,
+    -0.45
+   ],
+   "max": [
+    0.34,
+    0.33,
+    0.38
+   ],
+   "radius": 0.45,
+   "collision": null
+  }
+ ],
+ "mountains": [
+  {
+   "name": "ring_green",
+   "file": "mountains.glb",
+   "nodes": [
+    "ring_green"
+   ],
+   "trisPerLod": [
+    5856
+   ],
+   "min": [
+    -1418.19,
+    -13.94,
+    -1418.19
+   ],
+   "max": [
+    1418.19,
+    333.51,
+    1418.19
+   ],
+   "radius": 1418.19,
+   "collision": null
+  },
+  {
+   "name": "ring_snow",
+   "file": "mountains.glb",
+   "nodes": [
+    "ring_snow"
+   ],
+   "trisPerLod": [
+    5856
+   ],
+   "min": [
+    -1418.19,
+    -11.54,
+    -1418.19
+   ],
+   "max": [
+    1418.19,
+    338.17,
+    1418.19
+   ],
+   "radius": 1418.19,
+   "collision": null
+  },
+  {
+   "name": "ring_desert",
+   "file": "mountains.glb",
+   "nodes": [
+    "ring_desert"
+   ],
+   "trisPerLod": [
+    5856
+   ],
+   "min": [
+    -1418.19,
+    -13.95,
+    -1418.19
+   ],
+   "max": [
+    1418.19,
+    250.0,
+    1418.19
+   ],
+   "radius": 1418.19,
+   "collision": null
+  }
+ ],
+ "sky": "sky/sky.json",
+ "vertexColor": {
+  "foliage": "COLOR_0 on cover, trees and bushes.glb is data, not tint: R wind weight 0..1, G ambient occlusion, B random phase. Set material.vertexColors=false and use art/nature/viewer/foliage.js",
+  "rocks": "COLOR_0 on rocks.glb is an ordinary tint (AO + edge wear), use as is"
+ },
+ "foliageMaterials": "*_leaf, *_impostor, cover, bush_leaf (alphaTest .4, double sided, normals authored for both faces)",
+ "files": {
+  "bushes.glb": 545256,
+  "cover.glb": 403484,
+  "cover.webp": 388850,
+  "ground/ash_c.jpg": 205504,
+  "ground/ash_h.jpg": 75661,
+  "ground/ash_n.jpg": 366495,
+  "ground/cobble_c.jpg": 200301,
+  "ground/cobble_h.jpg": 68781,
+  "ground/cobble_n.jpg": 307563,
+  "ground/drygrass_c.jpg": 397264,
+  "ground/drygrass_h.jpg": 96539,
+  "ground/drygrass_n.jpg": 501806,
+  "ground/forest_c.jpg": 300806,
+  "ground/forest_h.jpg": 90480,
+  "ground/forest_n.jpg": 420806,
+  "ground/meadow_c.jpg": 331537,
+  "ground/meadow_h.jpg": 95707,
+  "ground/meadow_n.jpg": 460749,
+  "ground/mud_c.jpg": 248537,
+  "ground/mud_h.jpg": 72045,
+  "ground/mud_n.jpg": 353694,
+  "ground/rock_c.jpg": 204952,
+  "ground/rock_h.jpg": 38722,
+  "ground/rock_n.jpg": 336237,
+  "ground/sand_c.jpg": 160557,
+  "ground/sand_h.jpg": 32677,
+  "ground/sand_n.jpg": 173110,
+  "ground/snow_c.jpg": 137451,
+  "ground/snow_h.jpg": 34693,
+  "ground/snow_n.jpg": 231855,
+  "mountains.glb": 1102404,
+  "rocks.glb": 1145332,
+  "sky/blight.jpg": 245007,
+  "sky/dawn.jpg": 331837,
+  "sky/night.jpg": 360270,
+  "sky/noon.jpg": 482327,
+  "sky/overcast.jpg": 207494,
+  "sky/sky.json": 2966,
+  "sky/sunset.jpg": 401891,
+  "trees/acacia.glb": 662344,
+  "trees/birch.glb": 604968,
+  "trees/dead.glb": 559376,
+  "trees/elder.glb": 657196,
+  "trees/oak.glb": 628016,
+  "trees/pine.glb": 764196,
+  "trees/twisted.glb": 522760
+ },
+ "totalBytes": 15960503
+}

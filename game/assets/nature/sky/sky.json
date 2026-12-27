@@ -1,0 +1,203 @@
+{
+ "convention": "three.js EquirectangularReflectionMapping: u = atan2(dir.z, dir.x)/(2*pi)+0.5, v = asin(dir.y)/pi+0.5 (v up, image top = zenith). Image centre column looks along +X, u=0.75 along +Z. sunDirection points from the ground TO the sun/moon, Y up. All colours linear RGB. JPGs are sRGB, display-referred.",
+ "skies": {
+  "noon": {
+   "file": "sky/noon.jpg",
+   "sunDirection": [
+    0.4716,
+    0.788,
+    0.3957
+   ],
+   "sunElevationDeg": 52,
+   "sunAzimuthDeg": 40,
+   "sunColor": [
+    1.0,
+    0.955,
+    0.87
+   ],
+   "sunIntensity": 3.4,
+   "hemiSky": [
+    0.5,
+    0.66,
+    0.92
+   ],
+   "hemiGround": [
+    0.3,
+    0.27,
+    0.19
+   ],
+   "hemiIntensity": 1.0,
+   "fogColor": [
+    0.5149,
+    0.624,
+    0.7157
+   ],
+   "light": "sun"
+  },
+  "dawn": {
+   "file": "sky/dawn.jpg",
+   "sunDirection": [
+    0.8091,
+    0.1564,
+    -0.5665
+   ],
+   "sunElevationDeg": 9,
+   "sunAzimuthDeg": -35,
+   "sunColor": [
+    1.0,
+    0.7,
+    0.45
+   ],
+   "sunIntensity": 2.6,
+   "hemiSky": [
+    0.55,
+    0.6,
+    0.78
+   ],
+   "hemiGround": [
+    0.32,
+    0.25,
+    0.2
+   ],
+   "hemiIntensity": 0.85,
+   "fogColor": [
+    0.7011,
+    0.5271,
+    0.4452
+   ],
+   "light": "sun"
+  },
+  "sunset": {
+   "file": "sky/sunset.jpg",
+   "sunDirection": [
+    -0.9345,
+    0.1045,
+    0.3401
+   ],
+   "sunElevationDeg": 6,
+   "sunAzimuthDeg": 160,
+   "sunColor": [
+    1.0,
+    0.5,
+    0.24
+   ],
+   "sunIntensity": 2.8,
+   "hemiSky": [
+    0.5,
+    0.42,
+    0.56
+   ],
+   "hemiGround": [
+    0.3,
+    0.19,
+    0.14
+   ],
+   "hemiIntensity": 0.75,
+   "fogColor": [
+    0.5029,
+    0.2542,
+    0.1812
+   ],
+   "light": "sun"
+  },
+  "overcast": {
+   "file": "sky/overcast.jpg",
+   "sunDirection": [
+    0.1732,
+    0.7431,
+    0.6463
+   ],
+   "sunElevationDeg": 48,
+   "sunAzimuthDeg": 75,
+   "sunColor": [
+    0.93,
+    0.96,
+    1.0
+   ],
+   "sunIntensity": 1.3,
+   "hemiSky": [
+    0.66,
+    0.72,
+    0.8
+   ],
+   "hemiGround": [
+    0.3,
+    0.29,
+    0.26
+   ],
+   "hemiIntensity": 1.5,
+   "fogColor": [
+    0.3916,
+    0.4342,
+    0.4678
+   ],
+   "light": "sun"
+  },
+  "night": {
+   "file": "sky/night.jpg",
+   "sunDirection": [
+    -0.394,
+    0.6157,
+    -0.6824
+   ],
+   "sunElevationDeg": 38,
+   "sunAzimuthDeg": -120,
+   "sunColor": [
+    0.6,
+    0.74,
+    1.0
+   ],
+   "sunIntensity": 0.95,
+   "hemiSky": [
+    0.16,
+    0.23,
+    0.4
+   ],
+   "hemiGround": [
+    0.07,
+    0.08,
+    0.1
+   ],
+   "hemiIntensity": 0.75,
+   "fogColor": [
+    0.0232,
+    0.0382,
+    0.0762
+   ],
+   "light": "moon"
+  },
+  "blight": {
+   "file": "sky/blight.jpg",
+   "sunDirection": [
+    0.8138,
+    0.5,
+    0.2962
+   ],
+   "sunElevationDeg": 30,
+   "sunAzimuthDeg": 20,
+   "sunColor": [
+    0.74,
+    0.92,
+    0.48
+   ],
+   "sunIntensity": 1.9,
+   "hemiSky": [
+    0.36,
+    0.46,
+    0.26
+   ],
+   "hemiGround": [
+    0.15,
+    0.15,
+    0.1
+   ],
+   "hemiIntensity": 1.0,
+   "fogColor": [
+    0.107,
+    0.1221,
+    0.0648
+   ],
+   "light": "sun"
+  }
+ }
+}

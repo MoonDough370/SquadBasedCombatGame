@@ -30,7 +30,11 @@ class Gear:
             a=np.abs(np.asarray(u)-.5)*2; d=np.where(a<.22,(1-(a/.22)**2),0)*.05*s.k; P=P.copy(); P[...,2]-=d*np.clip((np.asarray(v)-.8)/.2,0,1)**2; return P
         s.u.plate('cuirass',warp(f,cut) if neck else f,nu,nv,mat,s.TW,closed=True,px=px,trim=('v0','v1'),tmat=trim,bw=bw,disp=disp,rivet=rivet,t=.006)
     def bare_torso(s,mat,m=1.,belly=0.,t0=-.08,t1=1.20,nu=22,nv=20,px=1.2):
-        r=s.r; S=Sculpt(); torso(S,r,m,belly); F=S.fn(); zs=np.linspace(t0,t1,7); ax=seg_axis([V(0,s.yc(r.leg+r.tors*t)*.6 if t>.5 else .0,r.leg+r.tors*t) for t in zs],(0,-1,0)); s.u.plate('torso',lambda u,v:shrink(F,ax,.34*max(s.k*s.g**.5,s.W)*(1+.4*belly))(u,np.asarray(v)),nu,nv,mat,s.TW,closed=True,px=px,t=0,vs=np.r_[np.linspace(0,.78,12),np.linspace(.82,1,8)])
+        r=s.r; S=Sculpt(); torso(S,r,m,belly); F=S.fn(); zs=np.linspace(t0,t1,7); ax=seg_axis([V(0,s.yc(r.leg+r.tors*t)*.6 if t>.5 else .0,r.leg+r.tors*t) for t in zs],(0,-1,0)); sh=shrink(F,ax,.34*max(s.k*s.g**.5,s.W)*(1+.4*belly)); ev=s.env(t0,t1,-.004)
+        def full(u,v):
+            u,v=np.broadcast_arrays(np.asarray(u,float),np.asarray(v,float)); P=sh(u,v); E=ev(u,v); k=ss(t0+(t1-t0)*v,.24,.05)[...,None]; c=np.stack([0*u,s.yc(P[...,2])*np.ones_like(u),P[...,2]],-1) if False else 0
+            rp=np.linalg.norm(P[...,:2],axis=-1,keepdims=True); re=np.linalg.norm(E[...,:2],axis=-1,keepdims=True); return P+(E-P)*k*(re>rp*.9)
+        s.u.plate('torso',full,nu,nv,mat,s.TW,closed=True,px=px,t=0,vs=np.r_[np.linspace(0,.78,12),np.linspace(.82,1,8)])
     def skirt(s,mat,length=.42,off=.014,flare=.10,nu=22,nv=6,waves=9,wave=.010,px=1.,t0=.06,split=0.,ragged=0.,stiff=1.,name='skirt',trim=(),tmat=None,n=2.2,**k):
         r=s.r; f=s.env(-.30,t0,off); z0=r.leg+r.tors*t0; L=length*r.leg/.945; seed=len(s.u.parts)
         top=lambda u:f(u,np.ones_like(u)*1.)

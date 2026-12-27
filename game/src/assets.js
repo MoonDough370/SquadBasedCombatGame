@@ -26,6 +26,8 @@ export function texture(path, { srgb = false, repeat = false, flip = false, scal
   });
 }
 const gl = new GLTFLoader();
+// decode embedded pictures from memory: some hosts refuse the blob: request the loader would make
+gl.register(P => { const seen = new Map(); P.loadImageSource = i => { if (!seen.has(i)) seen.set(i, (async () => { const s = P.json.images[i], b = await P.getDependency('bufferView', s.bufferView), t = new THREE.Texture(await createImageBitmap(new Blob([b], { type: s.mimeType }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); t.needsUpdate = true; t.userData.mimeType = s.mimeType; return t; })()); return seen.get(i).then(t => t.clone()); }; return { name: 'pictures_from_memory' }; });
 export const gltf = path => once('g:' + path, async () => { const b = await buffer(path); const g = await gl.parseAsync(b, BASE + path.replace(/[^/]*$/, '')); g.scene.updateMatrixWorld(true); return g; });
 
 export const clips = name => once('c:' + name, async () => {

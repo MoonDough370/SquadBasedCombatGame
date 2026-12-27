@@ -182,3 +182,4 @@ html[data-device=touch] #camp kbd { display: none; }
 .dot { width: 12px; height: 12px; background: var(--c); flex: none; } .wr { flex-basis: 100%; padding-left: 22px; } .lg { padding: 4px 0; font-size: 16px; }
 .cs .btn { width: auto; } .cs .stack > .btn { width: 100%; }
 @media (max-width: 700px) { .cbar .btn { padding: 6px 12px; } .cbar { left: calc(10px + var(--sl)); right: calc(10px + var(--sr)); justify-content: space-between; } .chelp { bottom: calc(70px + var(--sb)); } .cnear { bottom: calc(76px + var(--sb)); } }
+@media (max-width: 1320px) { #abil { left: calc(18px + var(--sl)); bottom: calc(78px + var(--sb)); } }

@@ -4,9 +4,11 @@ const PARS = `
 attribute vec4 aBone; attribute vec4 aWeight; attribute vec4 iA; attribute vec4 iB; uniform highp sampler2D uPal; uniform vec4 uPos;
 varying vec4 vInst; varying vec4 vInstB; varying vec3 vBind;
 mat4 crowdBone(float b, int row){ int x=int(b+.5)*3; vec4 a=texelFetch(uPal,ivec2(x,row),0),c=texelFetch(uPal,ivec2(x+1,row),0),d=texelFetch(uPal,ivec2(x+2,row),0); return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.); }
-mat4 crowdSkin(){ int r=int(iA.x+.5); mat4 m=crowdBone(aBone.x,r)*aWeight.x; if(aWeight.y>.004)m+=crowdBone(aBone.y,r)*aWeight.y;
+mat4 crowdSkin(){ int r=int(iA.x+.5); mat4 m=crowdBone(aBone.x,r)*aWeight.x; if(aWeight.y>.001)m+=crowdBone(aBone.y,r)*aWeight.y;
 #ifndef FAR_LOD
- if(aWeight.z>.004)m+=crowdBone(aBone.z,r)*aWeight.z; if(aWeight.w>.004)m+=crowdBone(aBone.w,r)*aWeight.w;
+ if(aWeight.z>.001)m+=crowdBone(aBone.z,r)*aWeight.z; if(aWeight.w>.001)m+=crowdBone(aBone.w,r)*aWeight.w;
+#else
+ m/=max(.01,aWeight.x+aWeight.y);
 #endif
  return m; }`;
 const patchVertex = s => s.replace('#include <common>', '#include <common>\n' + PARS)

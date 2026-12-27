@@ -1,0 +1,1 @@
+timeout 110 node dev/sim.cjs "pairs=ashkeep-halftusk&n=90&kind=siege&log=1&max=420" "pairs=halftusk-khazdur&n=90&kind=siege&side=attack&log=1&max=420" "pairs=ashkeep-hollow&n=90&kind=siege&side=defend&log=1&max=420" "pairs=sylvan-horned&n=60&kind=siege&side=defend&log=1&max=420" | cut -c1-430

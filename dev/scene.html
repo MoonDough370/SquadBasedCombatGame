@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>scene test</title><style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"../game/vendor/three.module.js"}}</script><canvas id="view"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { View } from '../game/src/render.js'; import { World } from '../game/src/world.js'; import { Crowd, hookShadows } from '../game/src/crowd.js'; import { Body, quatYaw, SADDLE } from '../game/src/anim.js'; import * as A from '../game/src/assets.js'; import { UNITS, MOUNTS } from '../game/src/data.js';
+const P = new URLSearchParams(location.search), g = (k, d) => P.get(k) ?? d; window.T = { t0: performance.now() };
+try {
+const scene = new THREE.Scene(), view = new View(document.getElementById('view'), g('q', 'high')); view.dyn = false; window.view = view;
+await view.sky(scene, g('sky', 'noon')); T.sky = performance.now() - T.t0;
+const world = window.world = new World(scene, view, { seed: +g('seed', 5), biome: g('biome', 'meadow'), kind: g('kind', 'field'), castleSide: 'enemy' }); await world.build(); T.world = performance.now() - T.t0;
+const crowd = new Crowd(scene, view.r, 300); hookShadows(view.r, () => crowd.shadowMeshes);
+const ids = g('units', 'ash_foot,ash_knight,ork_raider,elf_ranger').split(',').filter(Boolean), bodies = []; const cx = +g('x', 0), cz = +g('z', 0);
+let i = 0; for (const e of ids) { const [id, clip, t, mclip] = e.split('@'), as = await A.unit(id), d = UNITS[id] || {}, x = cx + (i - (ids.length - 1) / 2) * +g('sp', 1.6), z = cz; let m = null; const mt = d.mount || (g('ride') && d.ride);
+  if (mt) { const ma = await A.unit(mt), mb = new Body(ma); mb.px = x; mb.py = world.h(x, z); mb.pz = z; quatYaw(mb.q, +g('yaw', 0)); mb.base(mclip || 'idle'); mb.tick(0); mb.bt = +(t || .3); m = { b: mb, as: ma, row: crowd.row() }; }
+  const b = new Body(as); b.px = x; b.py = world.h(x, z); b.pz = z; quatYaw(b.q, +g('yaw', 0)); b.base(clip && clip.includes(':') ? clip : mt ? 'ride' : (Object.keys(as.clips.clips).find(k => k.endsWith(':ready')))); b.tick(0); b.bt = +(t || .3); if (mt && clip?.includes(':')) { b.base('ride'); b.play(clip); b.aw = 1; b.t = +t; } bodies.push({ b, as, row: crowd.row(), m }); i++; }
+T.units = performance.now() - T.t0; const D = +g('d', 7), az = +g('az', .5), el = +g('el', .16), y0 = world.h(cx, cz) + +g('ty', 1.1); view.cam.position.set(cx + Math.sin(az) * D * Math.cos(el), y0 + D * Math.sin(el), cz + Math.cos(az) * D * Math.cos(el)); view.cam.position.y = Math.max(view.cam.position.y, world.h(view.cam.position.x, view.cam.position.z) + .4); view.cam.lookAt(cx, y0, cz); view.cam.updateMatrixWorld();
+const f = new THREE.Vector3(); view.cam.getWorldDirection(f); world.fwx = f.x; world.fwz = f.z;
+const v = [0, 0, 0]; const frame = () => { crowd.begin(); for (const o of bodies) { if (o.m) { o.m.b.solve(crowd.data, o.m.row * 384); const s = o.as.rest, mk = o.m.b, off = MOUNTS[o.m.as.id].seat; const q = [mk.wq[SADDLE * 4], mk.wq[SADDLE * 4 + 1], mk.wq[SADDLE * 4 + 2], mk.wq[SADDLE * 4 + 3]]; mk.bone(SADDLE, [0, off - s[4], 0], v); o.b.px = v[0]; o.b.py = v[1]; o.b.pz = v[2]; o.b.q = q; crowd.add(o.m.as, o.m.row, D, true, true, 0, 0, 0, null); } o.b.solve(crowd.data, o.row * 384); crowd.add(o.as, o.row, D * +g('lodk', 1), true, true, +g('gore', 0), 0, 0, null); } crowd.end(); world.update(.016, view.cam); view.render(scene, .016); };
+for (let k = 0; k < 3; k++) frame(); const t1 = performance.now(); frame(); T.frame = performance.now() - t1; T.calls = view.r.info.render.calls; T.tris = view.r.info.render.triangles; T.total = performance.now() - T.t0; window.frame = frame; document.title = 'ready';
+} catch (e) { console.error(e); document.title = 'fail'; }
+</script>

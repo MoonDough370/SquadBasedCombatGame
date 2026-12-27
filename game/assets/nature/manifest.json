@@ -1103,13 +1103,13 @@
   "sky/overcast.jpg": 207494,
   "sky/sky.json": 2966,
   "sky/sunset.jpg": 401891,
-  "trees/acacia.glb": 662344,
-  "trees/birch.glb": 604968,
-  "trees/dead.glb": 559376,
-  "trees/elder.glb": 657196,
-  "trees/oak.glb": 628016,
-  "trees/pine.glb": 764196,
-  "trees/twisted.glb": 522760
+  "trees/acacia.glb": 661188,
+  "trees/birch.glb": 602704,
+  "trees/dead.glb": 559024,
+  "trees/elder.glb": 654168,
+  "trees/oak.glb": 625520,
+  "trees/pine.glb": 763388,
+  "trees/twisted.glb": 521112
  },
- "totalBytes": 15960503
+ "totalBytes": 15948751
 }

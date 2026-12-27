@@ -23,7 +23,7 @@ export class Body {
     this.as = asset; this.set = asset.clips; this.S = scale; this.px = this.py = this.pz = 0; this.q = [0, 0, 0, 1]; this.wp = new Float32Array(96); this.wq = new Float32Array(128); this.ws = new Float32Array(32).fill(1);
     this.a = null; this.b = null; this.at = 0; this.bt = 0; this.fw = 1; this.fd = .2; this.phase = Math.random(); this.rate = 1; this.speed = 0;
     this.act = null; this.t = 0; this.aw = 0; this.arate = 1; this.limit = 1e9; this.full = 0; this.fin = .1; this.fout = .2; this.lowerW = 1; this.done = false;
-    this.hit = null; this.ht = 0; this.hw = 0; this.pitch = 0; this.twist = 0; this.lean = 0; this.dead = null; this.dt = 0;
+    this.hit = null; this.ht = 0; this.hw = 0; this.pitch = 0; this.twist = 0; this.lean = 0; this.dead = null; this.dt = 0; this.hideL = false; this.hideR = false;
   }
   has(n) { return !!this.set.clips[n]; }
   base(n, fade = .22, rate = 1) { this.rate = rate; if (this.b?.name === n) return; const c = this.set.clips[n]; if (!c) return; this.a = this.b; this.at = this.bt; this.b = c; this.bt = c.v ? this.phase * c.dur : (c.loop ? Math.random() * c.dur * (this.a ? 0 : 1) : 0); this.fw = this.a ? 0 : 1; this.fd = fade; }
@@ -58,7 +58,7 @@ export class Body {
       ox *= S; oy *= S; oz *= S; const ux = 2 * (c * oz - d * oy), uy = 2 * (d * ox - a * oz), uz = 2 * (a * oy - c * ox); const x = bx + ox + e * ux + c * uz - d * uy, y = by + oy + e * uy + d * ux - a * uz, z = bz + oz + e * uz + a * uy - c * ux;
       let qX = e * X + a * W + c * Z - d * Y, qY = e * Y + c * W + d * X - a * Z, qZ = e * Z + d * W + a * Y - c * X, qW = e * W - a * X - c * Y - d * Z;
       if (aim && b >= 2 && b <= 4) { X = aw * qX + ax * qW + ay * qZ - az * qY; Y = aw * qY + ay * qW + az * qX - ax * qZ; Z = aw * qZ + az * qW + ax * qY - ay * qX; W = aw * qW - ax * qX - ay * qY - az * qZ; qX = X; qY = Y; qZ = Z; qW = W; }
-      wq[k] = qX; wq[k + 1] = qY; wq[k + 2] = qZ; wq[k + 3] = qW; wp[g] = x; wp[g + 1] = y; wp[g + 2] = z; ws[b] = s;
+      if ((b === 25 && this.hideL) || (b === 24 && this.hideR)) s = 0; wq[k] = qX; wq[k + 1] = qY; wq[k + 2] = qZ; wq[k + 3] = qW; wp[g] = x; wp[g + 1] = y; wp[g + 2] = z; ws[b] = s;
       if (!out) continue; const x2 = qX + qX, y2 = qY + qY, z2 = qZ + qZ, xx = qX * x2, xy = qX * y2, xz = qX * z2, yy = qY * y2, yz = qY * z2, zz = qZ * z2, wx = qW * x2, wy = qW * y2, wz = qW * z2, jx = rest[g], jy = rest[g + 1], jz = rest[g + 2], q = o + b * 12;
       const m0 = (1 - yy - zz) * s, m1 = (xy - wz) * s, m2 = (xz + wy) * s, m3 = (xy + wz) * s, m4 = (1 - xx - zz) * s, m5 = (yz - wx) * s, m6 = (xz - wy) * s, m7 = (yz + wx) * s, m8 = (1 - xx - yy) * s;
       out[q] = m0; out[q + 1] = m1; out[q + 2] = m2; out[q + 3] = x - m0 * jx - m1 * jy - m2 * jz; out[q + 4] = m3; out[q + 5] = m4; out[q + 6] = m5; out[q + 7] = y - m3 * jx - m4 * jy - m5 * jz; out[q + 8] = m6; out[q + 9] = m7; out[q + 10] = m8; out[q + 11] = z - m6 * jx - m7 * jy - m8 * jz;

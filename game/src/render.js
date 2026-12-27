@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { SunLight } from '../vendor/addons/lights/SunLight.js';
 import * as A from './assets.js';
-export const G = { sunDir: new Float32Array([0, 1, 0]), fogSun: new Float32Array([1, .8, .6]), fogP: new Float32Array([.0022, .018, 0, .5]) };     // density, height falloff, base height, sun glow
+export const G = { sunDir: new Float32Array([0, 1, 0]), fogSun: new Float32Array([1, .8, .6]), fogP: new Float32Array([.0013, .018, 0, .5]) };     // density, height falloff, base height, sun glow
 THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\n varying vec3 vFogV;\n#endif';
 THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n vFogV=mvPosition.xyz;\n#endif';
 THREE.ShaderChunk.fog_pars_fragment = `#ifdef USE_FOG
@@ -22,6 +22,7 @@ export const QUALITY = {
 const FSV = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
 const fsm = (fs, u, d = {}) => new THREE.ShaderMaterial({ vertexShader: FSV, fragmentShader: fs, uniforms: u, defines: d, depthTest: false, depthWrite: false, toneMapped: false });
 const U = v => ({ value: v });
+const LOOK = { noon: { e: 1, h: .5, f: 1 }, dawn: { e: 1.25, h: .9, f: 1.3 }, sunset: { e: 1.75, h: 1.5, f: 1 }, overcast: { e: 1.35, h: 1, f: 1.7 }, night: { e: 2.4, h: 2.2, f: 1.1 }, blight: { e: 1.9, h: 1.6, f: 1.5 } };
 export class View {
   constructor(canvas, qname = 'high') {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false });
@@ -51,7 +52,7 @@ export class View {
       vec3 agx(vec3 c){ const mat3 m=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104); c=m*c; c=clamp(log2(max(c,1e-10)),-12.47393,4.026069); c=(c+12.47393)/16.5; vec3 x2=c*c,x4=x2*x2; return 15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+.4298*x2+.1191*c-.00232; }
       vec3 agxI(vec3 c){ const mat3 m=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116); c=m*c; return pow(max(c,0.),vec3(2.2)); }
       void main(){ vec3 c=texture2D(t,vUv).rgb; if(useAO>.5) c*=mix(1.,texture2D(ta,vUv).r,.8); c+=texture2D(tb,vUv).rgb*bloom; if(useS>.5) c+=texture2D(ts,vUv).rgb*useS; c*=expo; c=agx(c);
-        c=pow(c,vec3(1.18))*1.05; float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.22*sat); c=mix(c*tintS,c*tintH,smoothstep(.0,.8,l)); c=clamp(agxI(c),0.,1.);
+        c=pow(c,vec3(1.32))*1.10; float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.22*sat); c=mix(c*tintS,c*tintH,smoothstep(.0,.8,l)); c=clamp(agxI(c),0.,1.);
         vec2 q=vUv-.5; float v=dot(q,q); c*=1.-v*vig; c=mix(c,vec3(.35,.01,.0)*(.3+l),hurt*smoothstep(.12,.55,v)); c*=1.-fade; c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c)); c+=(fract(52.98*fract(dot(gl_FragCoord.xy+time,vec2(.067,.0058))))-.5)/255.; gl_FragColor=vec4(c,1.); }`,
       { t: U(null), tb: U(null), ta: U(null), ts: U(null), useAO: U(0), useS: U(0), bloom: U(.09), expo: U(1), hurt: U(0), sat: U(1), fade: U(0), vig: U(.75), time: U(0), tintS: U(new THREE.Vector3(.97, .99, 1.04)), tintH: U(new THREE.Vector3(1.03, 1.0, .965)) });
     this.mFx = fsm(`varying vec2 vUv; uniform sampler2D t; uniform vec2 px; float L(vec3 c){return dot(c,vec3(.3,.59,.11));} void main(){ vec3 m=texture2D(t,vUv).rgb; float nw=L(texture2D(t,vUv+vec2(-1,-1)*px).rgb),ne=L(texture2D(t,vUv+vec2(1,-1)*px).rgb),sw=L(texture2D(t,vUv+vec2(-1,1)*px).rgb),se=L(texture2D(t,vUv+px).rgb),l=L(m); float mn=min(l,min(min(nw,ne),min(sw,se))),mx=max(l,max(max(nw,ne),max(sw,se))); vec2 d=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se)); float r=1./(min(abs(d.x),abs(d.y))+max((nw+ne+sw+se)*.03125,.0078)); d=clamp(d*r,-8.,8.)*px; vec3 a=.5*(texture2D(t,vUv-d*.1667).rgb+texture2D(t,vUv+d*.1667).rgb),b=a*.5+.25*(texture2D(t,vUv-d*.5).rgb+texture2D(t,vUv+d*.5).rgb); float lb=L(b); vec3 o=(lb<mn||lb>mx)?a:b; o+=(m-(texture2D(t,vUv+vec2(px.x,0)).rgb+texture2D(t,vUv-vec2(px.x,0)).rgb+texture2D(t,vUv+vec2(0,px.y)).rgb+texture2D(t,vUv-vec2(0,px.y)).rgb)*.25)*SHARP; gl_FragColor=vec4(o,1.); }`, { t: U(null), px: U(new THREE.Vector2()) }, { SHARP: '.22' });
@@ -63,10 +64,10 @@ export class View {
   async sky(scene, name) {
     const S = await A.json('nature/sky/sky.json'), s = S.skies[name]; const tx = await A.texture('nature/' + s.file, { srgb: true, scale: 1, flip: true }); tx.mapping = THREE.EquirectangularReflectionMapping; tx.flipY = false;
     const pm = new THREE.PMREMGenerator(this.r); this.env?.dispose(); this.env = pm.fromEquirectangular(tx); pm.dispose(); scene.background = tx; scene.environment = this.env.texture; this.skyInfo = s; const night = s.light === 'moon' || name === 'night';
-    scene.environmentIntensity = s.envIntensity ?? 1; scene.backgroundIntensity = s.backgroundIntensity ?? 1.15; scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...s.fogColor), .002);
-    const sun = this.sun = new SunLight(new THREE.Color().setRGB(...s.sunColor), s.sunIntensity); sun.position.set(...s.sunDirection); sun.castShadow = true; sun.shadow.mapSize.set(this.q.shadow, this.q.shadow); sun.shadow.camera.far = this.q.shadowFar; sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 1.6; scene.add(sun);
-    const hemi = new THREE.HemisphereLight(new THREE.Color().setRGB(...s.hemiSky), new THREE.Color().setRGB(...s.hemiGround), s.hemiIntensity * .45); scene.add(hemi); this.hemi = hemi;
-    G.sunDir.set(s.sunDirection); G.fogSun.set(s.sunColor.map(c => c * (night ? .12 : .9))); this.expo = s.exposure ?? 1; this.sunVis = night ? .25 : 1; return s;
+    scene.environmentIntensity = { sunset: 1.5, night: 2, blight: 1.5 }[name] ?? 1; scene.backgroundIntensity = s.backgroundIntensity ?? 1.15; scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...s.fogColor), .002);
+    const sun = this.sun = new SunLight(new THREE.Color().setRGB(...s.sunColor), s.sunIntensity * 1.35); sun.position.set(...s.sunDirection); sun.castShadow = true; sun.shadow.mapSize.set(this.q.shadow, this.q.shadow); sun.shadow.camera.far = this.q.shadowFar; sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 1.6; scene.add(sun);
+    const hemi = new THREE.HemisphereLight(new THREE.Color().setRGB(...s.hemiSky), new THREE.Color().setRGB(...s.hemiGround), s.hemiIntensity * (LOOK[name]?.h ?? .5)); scene.add(hemi); this.hemi = hemi;
+    G.sunDir.set(s.sunDirection); G.fogSun.set(s.sunColor.map(c => c * (night ? .12 : .9))); this.expo = LOOK[name]?.e ?? 1; this.lookFog = LOOK[name]?.f ?? 1; G.fogP[0] = .0013 * this.lookFog; this.sunVis = night ? .25 : 1; return s;
   }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.qs, this.qc); }
   render(scene, dt) {

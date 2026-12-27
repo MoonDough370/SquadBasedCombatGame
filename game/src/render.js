@@ -64,9 +64,9 @@ export class View {
   async sky(scene, name) {
     const S = await A.json('nature/sky/sky.json'), s = S.skies[name]; const tx = await A.texture('nature/' + s.file, { srgb: true, scale: 1, flip: true }); tx.mapping = THREE.EquirectangularReflectionMapping; tx.flipY = false;
     const pm = new THREE.PMREMGenerator(this.r); this.env?.dispose(); this.env = pm.fromEquirectangular(tx); pm.dispose(); scene.background = tx; scene.environment = this.env.texture; this.skyInfo = s; const night = s.light === 'moon' || name === 'night';
-    scene.environmentIntensity = { sunset: 1.5, night: 2, blight: 1.5 }[name] ?? 1; scene.backgroundIntensity = s.backgroundIntensity ?? 1.15; scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...s.fogColor), .002);
+    scene.environmentIntensity = { sunset: .85, night: 2, blight: 1.5 }[name] ?? 1; scene.backgroundIntensity = s.backgroundIntensity ?? 1.15; scene.fog = new THREE.FogExp2(new THREE.Color().setRGB(...s.fogColor), .002);
     const sun = this.sun = new SunLight(new THREE.Color().setRGB(...s.sunColor), s.sunIntensity * 1.35); sun.position.set(...s.sunDirection); sun.castShadow = true; sun.shadow.mapSize.set(this.q.shadow, this.q.shadow); sun.shadow.camera.far = this.q.shadowFar; sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 1.6; scene.add(sun);
-    const hemi = new THREE.HemisphereLight(new THREE.Color().setRGB(...s.hemiSky), new THREE.Color().setRGB(...s.hemiGround), s.hemiIntensity * (LOOK[name]?.h ?? .5)); scene.add(hemi); this.hemi = hemi;
+    const hemi = new THREE.HemisphereLight(new THREE.Color().setRGB(...s.hemiSky), new THREE.Color().setRGB(...s.hemiGround), s.hemiIntensity * (LOOK[name]?.h ?? .5)); if (name === 'sunset') { hemi.color.lerp(new THREE.Color(.72, .62, .52), .75); hemi.groundColor.lerp(new THREE.Color(.34, .26, .18), .7); hemi.intensity *= 1.25; } scene.add(hemi); this.hemi = hemi;
     G.sunDir.set(s.sunDirection); G.fogSun.set(s.sunColor.map(c => c * (night ? .12 : .9))); this.expo = LOOK[name]?.e ?? 1; this.lookFog = LOOK[name]?.f ?? 1; G.fogP[0] = .0013 * this.lookFog; this.sunVis = night ? .25 : 1; return s;
   }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.qs, this.qc); }

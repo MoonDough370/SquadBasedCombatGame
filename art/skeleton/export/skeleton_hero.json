@@ -1,0 +1,229 @@
+{
+ "name": "skeleton_hero",
+ "units": "metres",
+ "fps": 30,
+ "height": 1.81,
+ "facing": "-Y in Blender, +Z in the GLB",
+ "triangles": {
+  "Skeleton_Body": 66542,
+  "Skeleton_Body_LOD1": 23954,
+  "Skeleton_Body_LOD2": 7984,
+  "Skeleton_Cloth": 2320,
+  "Skeleton_Cloth_LOD1": 1275,
+  "Skeleton_Cloth_LOD2": 580,
+  "Skeleton_Sword": 3124,
+  "Skeleton_Sword_LOD1": 1124,
+  "Skeleton_Sword_LOD2": 374
+ },
+ "bones": 74,
+ "sockets": {
+  "right": "wpn_r",
+  "left": "wpn_l"
+ },
+ "clips": [
+  {
+   "name": "idle",
+   "seconds": 4.2,
+   "loop": true
+  },
+  {
+   "name": "idle_combat",
+   "seconds": 1.8,
+   "loop": true
+  },
+  {
+   "name": "idle_twitch",
+   "seconds": 3.3,
+   "loop": false
+  },
+  {
+   "name": "walk",
+   "seconds": 1.167,
+   "loop": true,
+   "ground_speed": 0.677,
+   "direction": {
+    "right": 0,
+    "forward": 1
+   }
+  },
+  {
+   "name": "run",
+   "seconds": 0.633,
+   "loop": true,
+   "ground_speed": 3.219,
+   "direction": {
+    "right": 0,
+    "forward": 1
+   }
+  },
+  {
+   "name": "walk_back",
+   "seconds": 0.933,
+   "loop": true,
+   "ground_speed": 0.63,
+   "direction": {
+    "right": 0,
+    "forward": -1
+   }
+  },
+  {
+   "name": "strafe_left",
+   "seconds": 0.8,
+   "loop": true,
+   "ground_speed": 0.7,
+   "direction": {
+    "right": -1,
+    "forward": 0
+   }
+  },
+  {
+   "name": "strafe_right",
+   "seconds": 0.8,
+   "loop": true,
+   "ground_speed": 0.7,
+   "direction": {
+    "right": 1,
+    "forward": 0
+   }
+  },
+  {
+   "name": "jump",
+   "seconds": 1.467,
+   "loop": false
+  },
+  {
+   "name": "attack_slash_right",
+   "seconds": 1.167,
+   "loop": false,
+   "hit_window": [
+    0.48,
+    0.62
+   ]
+  },
+  {
+   "name": "attack_slash_left",
+   "seconds": 1.1,
+   "loop": false,
+   "hit_window": [
+    0.44,
+    0.58
+   ]
+  },
+  {
+   "name": "attack_overhead",
+   "seconds": 1.367,
+   "loop": false,
+   "hit_window": [
+    0.57,
+    0.71
+   ]
+  },
+  {
+   "name": "attack_thrust",
+   "seconds": 1.067,
+   "loop": false,
+   "hit_window": [
+    0.44,
+    0.6
+   ]
+  },
+  {
+   "name": "attack_combo",
+   "seconds": 2.267,
+   "loop": false,
+   "hit_window": [
+    0.44,
+    1.6
+   ]
+  },
+  {
+   "name": "attack_spin",
+   "seconds": 1.533,
+   "loop": false,
+   "hit_window": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "name": "attack_claw",
+   "seconds": 1.0,
+   "loop": false,
+   "hit_window": [
+    0.38,
+    0.54
+   ]
+  },
+  {
+   "name": "block",
+   "seconds": 0.5,
+   "loop": false,
+   "hold_at": 0.14
+  },
+  {
+   "name": "block_hit",
+   "seconds": 0.467,
+   "loop": false
+  },
+  {
+   "name": "hit_front",
+   "seconds": 0.533,
+   "loop": false
+  },
+  {
+   "name": "hit_left",
+   "seconds": 0.533,
+   "loop": false
+  },
+  {
+   "name": "hit_right",
+   "seconds": 0.533,
+   "loop": false
+  },
+  {
+   "name": "hit_back",
+   "seconds": 0.567,
+   "loop": false
+  },
+  {
+   "name": "stagger",
+   "seconds": 1.333,
+   "loop": false
+  },
+  {
+   "name": "knockdown",
+   "seconds": 1.0,
+   "loop": false
+  },
+  {
+   "name": "get_up",
+   "seconds": 1.533,
+   "loop": false
+  },
+  {
+   "name": "death_backward",
+   "seconds": 1.5,
+   "loop": false
+  },
+  {
+   "name": "death_forward",
+   "seconds": 1.6,
+   "loop": false
+  },
+  {
+   "name": "roar",
+   "seconds": 2.2,
+   "loop": false
+  },
+  {
+   "name": "death_shatter",
+   "seconds": 2.9,
+   "loop": false
+  },
+  {
+   "name": "rise_shatter",
+   "seconds": 2.7,
+   "loop": false
+  }
+ ]
+}
